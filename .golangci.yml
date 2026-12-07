@@ -37,7 +37,7 @@ linters:
       rules:
         - name: context-as-argument
           arguments:
-            - allowTypesBefore: '*testing.T,*testing.B,*testing.F'
+            - allow-types-before: '*testing.T,*testing.B,*testing.F'
         - name: duplicated-imports
         - name: early-return
         - name: error-naming
@@ -49,10 +49,6 @@ linters:
         - name: useless-break
         - name: var-declaration
         - name: var-naming
-          arguments:
-            - []
-            - []
-            - [skipPackageNameChecks: true]
         - name: waitgroup-by-value
     staticcheck:
       checks:
@@ -69,8 +65,8 @@ formatters:
     - goimports
   settings:
     gofumpt:
+      module-path: go.laravel.com
       extra:
         group-params: true
         clothe-returns: true
         balance-calls: true
-      module-path: go.laravel.com
