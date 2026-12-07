@@ -8,6 +8,7 @@ linters:
   enable:
     - bodyclose
     - whitespace
+    # Add project-specific linters here one at a time.
   settings:
     gomoddirectives:
       toolchain-forbidden: true
