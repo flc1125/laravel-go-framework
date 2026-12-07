@@ -241,7 +241,7 @@ func s3Metadata(header http.Header, size int64) Metadata {
 }
 
 func (s *s3) open(ctx context.Context, key string) (*File, error) {
-	res, err := s.do(ctx, http.MethodGet, key, nil, nil, nil, 0)
+	res, err := s.do(ctx, http.MethodGet, key, nil, nil, nil, 0) //nolint:bodyclose // File.Close closes the streamed response body.
 	if err != nil {
 		return nil, missing("open", key, err)
 	}
@@ -419,7 +419,12 @@ func (s *s3) upload(ctx context.Context, key, id string, first []byte, r io.Read
 
 func decodeXML(res *http.Response, dst any) error {
 	defer res.Body.Close()
-	if err := xml.NewDecoder(io.LimitReader(res.Body, 8<<20)).Decode(dst); err != nil {
+
+	return decodeXMLBody(res.Body, dst)
+}
+
+func decodeXMLBody(body io.Reader, dst any) error {
+	if err := xml.NewDecoder(io.LimitReader(body, 8<<20)).Decode(dst); err != nil {
 		return fmt.Errorf("storage: reading S3's answer: %w", err)
 	}
 
@@ -430,8 +435,9 @@ func decodeXML(res *http.Response, dst any) error {
 // S3 may answer with a 200 and an error in the body. Op and message
 // describe that error.
 func decodeResult(res *http.Response, op, message string) error {
+	defer res.Body.Close()
 	var result struct{ XMLName xml.Name }
-	if err := decodeXML(res, &result); err != nil {
+	if err := decodeXMLBody(res.Body, &result); err != nil {
 		return err
 	}
 	if result.XMLName.Local == "Error" {

@@ -348,7 +348,7 @@ func (f *Faker) Future(d time.Duration) time.Time {
 
 // shifted returns [Faker.Now] in whole seconds, moved a random whole number
 // of seconds up to d in the direction of sign.
-func (f *Faker) shifted(method string, d time.Duration, sign time.Duration) time.Time {
+func (f *Faker) shifted(method string, d, sign time.Duration) time.Time {
 	if d < 0 {
 		panic("factory: " + method + " requires a non-negative duration")
 	}

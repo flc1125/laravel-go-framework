@@ -725,10 +725,13 @@ func (u *authFlagUser) FeatureScope() string { return feature.KeyOf("User", u.ID
 type authFlagUsers map[string]*authFlagUser
 
 func (u authFlagUsers) Find(_ context.Context, id string) (*authFlagUser, error) { return u[id], nil }
+
 func (u authFlagUsers) FindForLogin(_ context.Context, _ string) (*authFlagUser, error) {
 	return nil, nil
 }
+
 func (u authFlagUsers) UpdatePassword(_ context.Context, _ *authFlagUser, _ string) error { return nil }
+
 func (u authFlagUsers) UpdateRememberToken(_ context.Context, _ *authFlagUser, _ string) error {
 	return nil
 }

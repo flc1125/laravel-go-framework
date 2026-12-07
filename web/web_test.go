@@ -244,7 +244,11 @@ func TestAVisitorWhoLeavesIsNotAServerError(t *testing.T) {
 		<-started
 		leave()
 	}()
-	if _, err := http.DefaultClient.Do(request); !errors.Is(err, context.Canceled) {
+	res, err := http.DefaultClient.Do(request)
+	if res != nil {
+		_ = res.Body.Close()
+	}
+	if !errors.Is(err, context.Canceled) {
 		t.Fatalf("the request ended with %v, want it canceled", err)
 	}
 	server.Close()

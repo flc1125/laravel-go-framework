@@ -550,7 +550,7 @@ func Fresh[T any](ctx context.Context, m *T) (T, error) {
 // Each matched model runs its [DeletingHook] and dispatches [Deleted]. Missing
 // keys are skipped. To delete rows directly without running hooks or events,
 // call [Builder.Delete].
-func Destroy[T any, K any](ctx context.Context, keys ...K) (int64, error) {
+func Destroy[T, K any](ctx context.Context, keys ...K) (int64, error) {
 	s := writeSchema[T]("Destroy")
 	if len(keys) == 0 {
 		return 0, nil

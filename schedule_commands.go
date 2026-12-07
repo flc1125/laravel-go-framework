@@ -334,8 +334,13 @@ func fromNow(now, next time.Time) string {
 		count int
 		name  string
 	}{
-		{months / 12, "year"}, {months, "month"}, {seconds / (7 * 86400), "week"}, {seconds / 86400, "day"},
-		{seconds / 3600, "hour"}, {seconds / 60, "minute"}, {seconds, "second"},
+		{months / 12, "year"},
+		{months, "month"},
+		{seconds / (7 * 86400), "week"},
+		{seconds / 86400, "day"},
+		{seconds / 3600, "hour"},
+		{seconds / 60, "minute"},
+		{seconds, "second"},
 	} {
 		if unit.count > 0 {
 			return fmt.Sprintf("%d %s from now", unit.count, str.Plural(unit.name, unit.count))

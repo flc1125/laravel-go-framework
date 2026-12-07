@@ -473,7 +473,8 @@ func TestServeAnswersRequestsUntilStopped(t *testing.T) {
 		t.Errorf("serve returned %v after a clean stop", err)
 	}
 
-	if _, err := http.Get(url + "/users/1"); err == nil {
+	if res, err := http.Get(url + "/users/1"); err == nil {
+		_ = res.Body.Close()
 		t.Error("the server still accepts connections after it stopped")
 	}
 }

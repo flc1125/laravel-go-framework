@@ -501,7 +501,7 @@ func optionName(name string) string {
 // checkCommands returns the commands of the packages and the application,
 // with the application's in place of a package's of the same name. The
 // error names each command that can't be added.
-func checkCommands(packages, application []Command, builtIn []Command) ([]Command, error) {
+func checkCommands(packages, application, builtIn []Command) ([]Command, error) {
 	var commands []Command
 	add := func(from string, c Command, replace bool) error {
 		if c == nil {

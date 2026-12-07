@@ -108,8 +108,11 @@ func TestIsBetweenIncludesBothEnds(t *testing.T) {
 		t    time.Time
 		want bool
 	}{
-		{start, true}, {end, true}, {start.Add(time.Minute), true},
-		{start.Add(-time.Nanosecond), false}, {end.Add(time.Nanosecond), false},
+		{start, true},
+		{end, true},
+		{start.Add(time.Minute), true},
+		{start.Add(-time.Nanosecond), false},
+		{end.Add(time.Nanosecond), false},
 	} {
 		if got := date.IsBetween(test.t, start, end); got != test.want {
 			t.Errorf("IsBetween(%v) = %v, want %v", test.t, got, test.want)

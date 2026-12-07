@@ -144,7 +144,7 @@ type Definition interface {
 	lookupAny(ctx context.Context, f *Features, scope any) (value any, key string, decided bool)
 	settleAny(ctx context.Context, f *Features, scope any, key string, stored []byte, found bool) (any, error)
 	valueAny(ctx context.Context, f *Features, scope any) (any, error)
-	setAny(ctx context.Context, f *Features, scope any, value any) error
+	setAny(ctx context.Context, f *Features, scope, value any) error
 }
 
 // IsGlobal reports whether f is an application-wide feature scoped to [Global].

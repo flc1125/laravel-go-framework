@@ -171,7 +171,7 @@ func (flag *Flag[S, V]) valueAny(ctx context.Context, f *Features, scope any) (a
 
 // setAny stores a value that arrived without its type, such as JSON from an
 // admin page, once it fits the feature's type.
-func (flag *Flag[S, V]) setAny(ctx context.Context, f *Features, scope any, value any) error {
+func (flag *Flag[S, V]) setAny(ctx context.Context, f *Features, scope, value any) error {
 	var typed V
 	switch value := value.(type) {
 	case nil:

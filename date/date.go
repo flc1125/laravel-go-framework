@@ -127,8 +127,12 @@ func largestUnit(d time.Duration) (int64, string) {
 		size time.Duration
 		name string
 	}{
-		{365 * day, "year"}, {30 * day, "month"}, {7 * day, "week"}, {day, "day"},
-		{time.Hour, "hour"}, {time.Minute, "minute"},
+		{365 * day, "year"},
+		{30 * day, "month"},
+		{7 * day, "week"},
+		{day, "day"},
+		{time.Hour, "hour"},
+		{time.Minute, "minute"},
 	} {
 		if d >= u.size {
 			return int64(d / u.size), u.name

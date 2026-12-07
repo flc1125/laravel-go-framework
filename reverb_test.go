@@ -69,8 +69,12 @@ func TestReverbStartServesUntilStopped(t *testing.T) {
 	req.Header.Set("Sec-WebSocket-Key", "dGhlIHNhbXBsZSBub25jZQ==")
 	req.Write(conn)
 	res, err := http.ReadResponse(bufio.NewReader(conn), req)
-	if err != nil || res.StatusCode != http.StatusSwitchingProtocols {
-		t.Fatalf("the handshake answered %v, %v", res, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = res.Body.Close() }()
+	if res.StatusCode != http.StatusSwitchingProtocols {
+		t.Fatalf("the handshake answered %d, want 101", res.StatusCode)
 	}
 	if accept := res.Header.Get("Sec-WebSocket-Accept"); accept != "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=" {
 		t.Errorf("Sec-WebSocket-Accept is %q, want RFC 6455's example answer", accept)

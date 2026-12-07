@@ -640,7 +640,7 @@ func (q *Query) Find[T any](ctx context.Context, id any) (T, error) {
 
 // FindInto looks up the row whose id column equals id and scans it into dst.
 // If no row matches, FindInto returns a [*NotFoundError].
-func (q *Query) FindInto(ctx context.Context, dst any, id any) error {
+func (q *Query) FindInto(ctx context.Context, dst, id any) error {
 	return q.grouped().Where(q.qualify("id"), "=", id).FirstInto(ctx, dst)
 }
 
@@ -1075,7 +1075,7 @@ func (q *Query) chunkByID[T any](ctx context.Context, size int, key string, desc
 
 // pageSizes yields the size of each page, at most size, until the pages
 // hold limit rows, when the query has a limit.
-func pageSizes(size int, limit int, hasLimit bool) iter.Seq[int] {
+func pageSizes(size, limit int, hasLimit bool) iter.Seq[int] {
 	return func(yield func(int) bool) {
 		remaining := math.MaxInt
 		if hasLimit {

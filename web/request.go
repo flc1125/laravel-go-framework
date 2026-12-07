@@ -673,7 +673,8 @@ func (r *Request) ensureBrowsersKeep(cookies []*http.Cookie) error {
 
 		err := fmt.Errorf(
 			"web: the %s cookie is %d bytes, and browsers ignore cookies over %d bytes, so they won't keep it: store less in it, or, for the session cookie, choose another session driver",
-			c.Name, size, browserCookieLimit)
+			c.Name, size, browserCookieLimit,
+		)
 		if cfg := config.From(r); cfg.App.Debug || cfg.App.Env == config.Testing {
 			return err
 		}

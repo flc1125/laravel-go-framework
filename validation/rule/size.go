@@ -206,7 +206,7 @@ func boundCmpInt64(v int64, raw uint64, kind numBoundKind) (int, bool) {
 	}
 }
 
-func boundCmpUint64(v uint64, raw uint64, kind numBoundKind) (int, bool) {
+func boundCmpUint64(v, raw uint64, kind numBoundKind) (int, bool) {
 	switch kind {
 	case numBoundInt:
 		if int64(raw) < 0 {

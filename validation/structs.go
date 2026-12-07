@@ -443,7 +443,7 @@ func firstRuleInterface(t reflect.Type, seen map[reflect.Type]bool) (reflect.Str
 // checkSchema validates every struct reachable from t: rejecting non-direct
 // validation.Sometimes fields, JSON field names that contain validation path
 // syntax ("." or literal "*"), and any Rules method that Validate cannot invoke.
-func (r *run) checkSchema(t reflect.Type, skipOwnRules bool, allowSometimes bool, nested bool, seen map[reflect.Type]bool) {
+func (r *run) checkSchema(t reflect.Type, skipOwnRules, allowSometimes, nested bool, seen map[reflect.Type]bool) {
 	if t == nil {
 		return
 	}

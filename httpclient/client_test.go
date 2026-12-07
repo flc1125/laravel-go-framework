@@ -507,7 +507,10 @@ func TestFailedStreamsKeepTheStartOfTheirBody(t *testing.T) {
 	}))
 	t.Cleanup(server.Close)
 
-	_, err := httpclient.New(httpclient.Options{}).EnsureSuccessful().Stream(t.Context(), http.MethodGet, server.URL)
+	res, err := httpclient.New(httpclient.Options{}).EnsureSuccessful().Stream(t.Context(), http.MethodGet, server.URL)
+	if res != nil {
+		_ = res.Body.Close()
+	}
 
 	var status *httpclient.StatusError
 	if !errors.As(err, &status) || len(status.Response.Body) != 8<<10 {

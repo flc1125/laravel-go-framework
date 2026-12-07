@@ -103,7 +103,7 @@ func signed(payload any, age time.Duration, key string) *http.Request {
 
 // clicked is a block_actions payload for one element of a message, as
 // Slack sends it.
-func clicked(element map[string]any, used map[string]any) map[string]any {
+func clicked(element, used map[string]any) map[string]any {
 	id, ok := element["action_id"]
 	if !ok {
 		id = "WaXA"

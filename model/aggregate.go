@@ -301,7 +301,7 @@ func (b *Builder[T]) getInlined(ctx context.Context, q *db.Query, inlined []inli
 
 // correlatedAggregate builds a correlated subquery for a when correlation
 // outperforms grouping, or reports false to stay on the grouped path.
-func correlatedAggregate(ctx context.Context, parent *schema, r *relation, related *schema, k keys, a aggregateLoad) (sub *db.Query, isExists bool, ok bool) {
+func correlatedAggregate(ctx context.Context, parent *schema, r *relation, related *schema, k keys, a aggregateLoad) (sub *db.Query, isExists, ok bool) {
 	if r.ofMany != nil || r.kind == belongsTo {
 		return nil, false, false
 	}

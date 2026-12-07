@@ -153,9 +153,8 @@ type browser struct {
 	id   string
 }
 
-// dial opens a WebSocket at path, and returns the browser and the handshake's
-// response.
-func (s *testServer) dial(path string, header http.Header) (*browser, *http.Response) {
+// dial opens a WebSocket at path and returns the browser and the handshake status.
+func (s *testServer) dial(path string, header http.Header) (*browser, int) {
 	s.t.Helper()
 	conn, err := net.Dial("tcp", s.addr)
 	if err != nil {
@@ -185,15 +184,18 @@ func (s *testServer) dial(path string, header http.Header) (*browser, *http.Resp
 	if err != nil {
 		s.t.Fatal(err)
 	}
+	if err := res.Body.Close(); err != nil {
+		s.t.Fatal(err)
+	}
 
-	return &browser{t: s.t, conn: conn, r: r}, res
+	return &browser{t: s.t, conn: conn, r: r}, res.StatusCode
 }
 
 func (s *testServer) connect(key string) *browser {
 	s.t.Helper()
-	b, res := s.dial("/app/"+key+"?protocol=7&client=js&version=8.4.0", nil)
-	if res.StatusCode != http.StatusSwitchingProtocols {
-		s.t.Fatalf("the handshake answered %d, want 101", res.StatusCode)
+	b, status := s.dial("/app/"+key+"?protocol=7&client=js&version=8.4.0", nil)
+	if status != http.StatusSwitchingProtocols {
+		s.t.Fatalf("the handshake answered %d, want 101", status)
 	}
 
 	return b

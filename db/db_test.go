@@ -751,8 +751,12 @@ func TestPagingAJoinedQueryReadsTheOrderedTablesColumn(t *testing.T) {
 		}{
 			{"every column", joined.OrderBy("dbtest_posts.id"), []string{"Hello", "Popular"}, map[string]any{"dbtest_posts.id": int64(2)}, []string{"Draft"}},
 			// The author's id isn't the Post's ID, though its name is.
-			{"another table's column", joined.Select("dbtest_posts.*").OrderByDesc("dbtest_users.id").OrderBy("dbtest_posts.id"),
-				[]string{"Popular", "Draft"}, map[string]any{"dbtest_users.id": int64(50), "dbtest_posts.id": int64(3)}, []string{"Hello"}},
+			{
+				"another table's column", joined.Select("dbtest_posts.*").OrderByDesc("dbtest_users.id").OrderBy("dbtest_posts.id"),
+				[]string{"Popular", "Draft"},
+				map[string]any{"dbtest_users.id": int64(50), "dbtest_posts.id": int64(3)},
+				[]string{"Hello"},
+			},
 		} {
 			first, err := c.query.CursorPaginate[Post](ctx, pagination.Page{Size: 2})
 			if err != nil {
@@ -1593,7 +1597,6 @@ func TestAfterCommitFailuresAreReportedFromTheCommittedTransaction(t *testing.T)
 				return nil
 			})
 		})
-
 		if err != nil {
 			t.Fatalf("the transaction returned %v, want nil, since its data is committed", err)
 		}

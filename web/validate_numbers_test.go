@@ -76,8 +76,10 @@ func (f *floatPrecisionForm) Rules() validation.Rules {
 	)
 }
 
-type rateFloat32 float32
-type amountFloat64 float64
+type (
+	rateFloat32   float32
+	amountFloat64 float64
+)
 
 type fractionalFloatIntegerForm struct {
 	Raw32  float32       `json:"raw32"`

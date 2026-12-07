@@ -50,8 +50,10 @@ func (s *normSlug) UnmarshalText(b []byte) error {
 	return nil
 }
 
-type definedRole string
-type definedFlag bool
+type (
+	definedRole string
+	definedFlag bool
+)
 
 type definedTypesForm struct {
 	Slugs    []normSlug  `json:"slugs"`
